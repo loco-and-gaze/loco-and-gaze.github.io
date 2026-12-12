@@ -67,14 +67,19 @@ if (methodImage) {
     const openingFrame = requestAnimationFrame(function () {
       overlay.classList.add('active');
     });
-    overlay.addEventListener('click', function () {
+    function closeOverlay(event) {
+      if (event.type === 'keydown' ? event.key !== 'Escape' : event.target !== overlay) return;
+      overlay.removeEventListener('click', closeOverlay);
+      document.removeEventListener('keydown', closeOverlay);
       cancelAnimationFrame(openingFrame);
       overlay.classList.remove('active');
       overlay.addEventListener('transitionend', function () {
         overlay.remove();
       }, { once: true });
       window.setTimeout(function () { overlay.remove(); }, 350);
-    }, { once: true });
+    }
+    overlay.addEventListener('click', closeOverlay);
+    document.addEventListener('keydown', closeOverlay);
   });
 }
 
@@ -234,5 +239,30 @@ document.querySelectorAll('[data-carousel]').forEach(function (carousel) {
     dot.addEventListener('click', function () { showSlide(Number(dot.dataset.carouselIndex)); });
   });
   showSlide(0);
+});
+
+document.querySelectorAll('[data-toggle-group]').forEach(function (group) {
+  const buttons = Array.from(group.querySelectorAll('[data-toggle-target]'));
+  const panels = Array.from(group.querySelectorAll('[data-toggle-panel]'));
+
+  function showPanel(name) {
+    buttons.forEach(function (button) {
+      const active = button.dataset.toggleTarget === name;
+      button.classList.toggle('is-active', active);
+      button.setAttribute('aria-pressed', String(active));
+    });
+    panels.forEach(function (panel) {
+      const active = panel.dataset.togglePanel === name;
+      panel.hidden = !active;
+      panel.inert = !active;
+      panel.setAttribute('aria-hidden', String(!active));
+      panel.querySelectorAll('video').forEach(active ? updatePlayback : pauseVideo);
+    });
+    fillSlots();
+  }
+
+  buttons.forEach(function (button) {
+    button.addEventListener('click', function () { showPanel(button.dataset.toggleTarget); });
+  });
 });
 fillSlots();

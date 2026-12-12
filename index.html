@@ -6,21 +6,22 @@
   <meta name="robots" content="noindex, nofollow">
   <meta name="language" content="English">
   <meta name="theme-color" content="#2563eb">
-  <meta name="title" content="Paper Title">
+  <meta name="title" content="Learning Active Gaze for Quadrupedal Locomotion with World Models">
   <meta name="description" content="One-sentence summary of the paper.">
   <meta name="keywords" content="keyword 1, keyword 2, keyword 3">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="Paper Title">
+  <meta property="og:title" content="Learning Active Gaze for Quadrupedal Locomotion with World Models">
   <meta property="og:description" content="One-sentence summary of the paper.">
   <meta property="og:url" content="https://loco-and-gaze.github.io/">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Paper Title">
+  <meta name="twitter:title" content="Learning Active Gaze for Quadrupedal Locomotion with World Models">
   <meta name="twitter:description" content="One-sentence summary of the paper.">
-  <meta name="citation_title" content="Paper Title">
+  <meta name="citation_title" content="Learning Active Gaze for Quadrupedal Locomotion with World Models">
 
-  <title>Paper Title</title>
-  <link rel="icon" type="image/x-icon" href="images/favicon.ico">
-  <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+  <title>Learning Active Gaze for Quadrupedal Locomotion with World Models</title>
+  <!-- favicon.ico (fallback for browsers without SVG favicons): Twemoji "eyes" 1f440, https://github.com/jdecked/twemoji, CC BY 4.0 -->
+  <link rel="icon" type="image/x-icon" href="images/favicon.ico?v=2">
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg?v=2">
   <link rel="stylesheet" href="css/bulma.min.css">
   <link rel="stylesheet" href="css/main.css">
   <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
@@ -43,7 +44,7 @@
         <div class="container is-max-desktop">
           <div class="columns is-centered">
             <div class="column has-text-centered">
-              <h1 class="title is-1 publication-title">Paper Title</h1>
+              <h1 class="title is-1 publication-title">Learning Active Gaze for Quadrupedal Locomotion with World Models</h1>
               <div class="is-size-5 publication-authors">
                 <span class="author-block">Anonymous Author(s)</span>
               </div>
@@ -67,6 +68,12 @@
                       <span>Code (Coming soon)</span>
                     </button>
                   </span>
+                  <span class="link-block">
+                    <button class="external-link button is-normal is-rounded is-dark is-coming-soon" type="button">
+                      <span class="icon"><i class="fas fa-book" aria-hidden="true"></i></span>
+                      <span>Hardware (Coming soon)</span>
+                    </button>
+                  </span>
                 </div>
               </div>
             </div>
@@ -79,69 +86,115 @@
       <div class="container is-max-desktop">
         <div class="columns is-centered preview-videos">
           <div class="column">
-            <video class="review-media" muted playsinline loop preload="none" width="1280" height="720" aria-label="Teaser video"><source src="videos/teaser.mp4" type="video/mp4"></video>
-          </div>
-        </div>
-        <p class="catchphrase has-text-centered">Catchphrase.</p>
-        <p class="project-tagline has-text-centered">One-sentence project tagline.</p>
-      </div>
-    </section>
-
-    <section class="section hero is-light" id="section-1">
-      <div class="container is-max-desktop">
-        <h2 class="title is-3 has-text-centered">Section Title</h2>
-        <p class="has-text-centered subtitle is-5 section-description">Two-column video grid with labels.</p>
-        <div class="media-grid media-grid-2">
-          <div class="video-card">
-            <div class="card-label">Label 1</div>
-            <video class="review-media" muted playsinline loop preload="none" width="1280" height="720" aria-label="Label 1"><source src="videos/section-1-1.mp4" type="video/mp4"></video>
-          </div>
-          <div class="video-card">
-            <div class="card-label">Label 2</div>
-            <video class="review-media" muted playsinline loop preload="none" width="1280" height="720" aria-label="Label 2"><source src="videos/section-1-2.mp4" type="video/mp4"></video>
+            <video class="review-media" muted playsinline loop preload="none" width="1920" height="1080" aria-label="Teaser video"><source src="videos/00_Teaser_pp.mp4" type="video/mp4"></video>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="section" id="section-2">
+    <section class="section" id="abstract">
       <div class="container is-max-desktop">
-        <h2 class="title is-3 has-text-centered">Section Title</h2>
-        <p class="has-text-centered subtitle is-5 section-description">Three-column video grid.</p>
+        <h2 class="title is-3 has-text-centered">Abstract</h2>
+        <div class="abstract-text">
+          <p>Vision-based quadrupedal locomotion policies rely on a depth camera fixed to the body at an angle chosen in advance. On mixed-obstacle terrain, a fixed angle cannot bring upcoming footholds into view, which destabilizes locomotion. To address this, we give active gaze to a quadrupedal robot, letting it learn where to look with a camera tilt joint as it learns to walk. We propose a world-model-based framework for joint learning of locomotion and active gaze. The framework has three phases: first, privileged reinforcement learning, second, distilling height maps into depth with a world model, and third, joint reinforcement learning of gaze and locomotion. A gaze coverage scheme trains the world model to produce hidden states useful for locomotion even under the wider depth distribution from active gaze. The learned gaze raises the camera before a step and lowers it on stepping stones. With only one locomotion policy and one gaze policy trained by the proposed method, the robot actively shifts its gaze and traverses mixed-obstacle terrain with success rates of 96.0% in simulation and 90.0% in real-world deployment.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section hero is-light" id="mixed-obstacle-terrain">
+      <div class="container is-max-desktop">
+        <h2 class="title is-3 has-text-centered">Mixed-Obstacle Terrain Traversal</h2>
+        <p class="has-text-centered subtitle is-5 section-description">The learned gaze policy brings upcoming footholds into view, and the robot traverses mixed-obstacle terrain.</p>
+        <div data-toggle-group>
+          <div class="media-toggle" role="group" aria-label="Environment">
+            <button type="button" class="media-toggle-btn is-active" data-toggle-target="indoor" aria-pressed="true">Indoor</button>
+            <button type="button" class="media-toggle-btn" data-toggle-target="outdoor" aria-pressed="false">Outdoor</button>
+          </div>
+          <div class="toggle-panel" data-toggle-panel="indoor">
+            <div class="video-card">
+              <video class="review-media" muted playsinline loop preload="none" width="1440" height="810" aria-label="Indoor mixed-obstacle terrain traversal"><source src="videos/indoor_real_pp.mp4" type="video/mp4"></video>
+            </div>
+          </div>
+          <div class="toggle-panel" data-toggle-panel="outdoor" hidden inert aria-hidden="true">
+            <div class="video-card">
+              <video class="review-media" muted playsinline loop preload="none" width="1920" height="1080" aria-label="Outdoor mixed-obstacle terrain traversal"><source src="videos/outdoor_real_pp.mp4" type="video/mp4"></video>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="real-world">
+      <div class="container is-max-desktop">
+        <h2 class="title is-3 has-text-centered">Real-World Deployment</h2>
         <div class="media-grid media-grid-3">
           <div class="video-card">
-            <video class="review-media" muted playsinline loop preload="none" width="1280" height="720" aria-label="Video 1"><source src="videos/section-2-1.mp4" type="video/mp4"></video>
+            <div class="card-label">Step up</div>
+            <video class="review-media" muted playsinline loop preload="none" width="1920" height="1080" aria-label="Real-world step up"><source src="videos/step_up.mp4" type="video/mp4"></video>
           </div>
           <div class="video-card">
-            <video class="review-media" muted playsinline loop preload="none" width="1280" height="720" aria-label="Video 2"><source src="videos/section-2-2.mp4" type="video/mp4"></video>
+            <div class="card-label">Step down</div>
+            <video class="review-media" muted playsinline loop preload="none" width="1920" height="1080" aria-label="Real-world step down"><source src="videos/step_down.mp4" type="video/mp4"></video>
           </div>
           <div class="video-card">
-            <video class="review-media" muted playsinline loop preload="none" width="1280" height="720" aria-label="Video 3"><source src="videos/section-2-3.mp4" type="video/mp4"></video>
+            <div class="card-label">Stepping Stones</div>
+            <video class="review-media" muted playsinline loop preload="none" width="3840" height="2160" aria-label="Real-world stepping stones"><source src="videos/stone.mp4" type="video/mp4"></video>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="section hero is-light" id="section-3">
+    <section class="section hero is-light" id="active-tilt-camera">
       <div class="container is-max-desktop">
-        <h2 class="title is-3 has-text-centered">Section Title</h2>
-        <p class="has-text-centered subtitle is-5 section-description">Video carousel.</p>
+        <h2 class="title is-3 has-text-centered">Active Tilt Camera</h2>
+        <p class="has-text-centered subtitle is-5 section-description">We add 1-DoF tilt joint that enables pitch rotation of the depth camera.</p>
+        <div class="video-card">
+          <video class="review-media" muted playsinline loop preload="none" width="1920" height="1080" aria-label="Active tilt camera with a 1-DoF tilt joint"><source src="videos/02_Active_Tilt_Camera_pp.mp4" type="video/mp4"></video>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="baselines">
+      <div class="container is-max-desktop">
+        <h2 class="title is-3 has-text-centered">Baselines</h2>
+        <p class="has-text-centered subtitle is-5 section-description">A fixed camera (gaze) fails to observe the depth images <br class="is-hidden-mobile">that a quadrupedal robot needs for locomotion.</p>
+        <div class="video-card">
+          <video class="review-media" muted playsinline loop preload="none" width="1704" height="842" aria-label="Baselines with a fixed camera tilted 30 degrees downward and 0 degrees forward"><source src="videos/01_problem_pp.mp4" type="video/mp4"></video>
+        </div>
+      </div>
+    </section>
+
+    <section class="section hero is-light" id="method">
+      <div class="container is-max-desktop">
+        <h2 class="title is-3 has-text-centered">Method</h2>
+        <div class="method-figure">
+          <img src="images/framework.svg" width="1505" height="478" alt="Framework overview: three-stage policy training, with world model training and the gaze coverage scheme">
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="section-3">
+      <div class="container is-max-desktop">
+        <h2 class="title is-3 has-text-centered">Simulation Results</h2>
         <div class="sim-carousel" data-carousel="section-3">
           <div class="sim-carousel-track">
             <div class="sim-carousel-slider">
               <div class="sim-carousel-slide">
                 <div class="video-card">
-                  <video class="review-media" muted playsinline loop preload="none" width="1280" height="720" aria-label="Video 1"><source src="videos/section-3-1.mp4" type="video/mp4"></video>
+                  <div class="card-label">Mixed</div>
+                  <video class="review-media" muted playsinline loop preload="none" width="2902" height="1080" aria-label="Mixed"><source src="videos/mixed.mp4" type="video/mp4"></video>
                 </div>
               </div>
               <div class="sim-carousel-slide" inert aria-hidden="true">
                 <div class="video-card">
-                  <video class="review-media" muted playsinline loop preload="none" width="1280" height="720" aria-label="Video 2"><source src="videos/section-3-2.mp4" type="video/mp4"></video>
+                  <div class="card-label">Stepping Stones</div>
+                  <video class="review-media" muted playsinline loop preload="none" width="2902" height="1080" aria-label="Stepping Stones"><source src="videos/stepping_stones.mp4" type="video/mp4"></video>
                 </div>
               </div>
               <div class="sim-carousel-slide" inert aria-hidden="true">
                 <div class="video-card">
-                  <video class="review-media" muted playsinline loop preload="none" width="1280" height="720" aria-label="Video 3"><source src="videos/section-3-3.mp4" type="video/mp4"></video>
+                  <div class="card-label">Step</div>
+                  <video class="review-media" muted playsinline loop preload="none" width="2902" height="1080" aria-label="Step"><source src="videos/step.mp4" type="video/mp4"></video>
                 </div>
               </div>
             </div>
@@ -149,9 +202,9 @@
           <div class="sim-carousel-controls">
             <button type="button" class="sim-carousel-btn" data-carousel-nav="-1" aria-label="Previous video"><i class="fas fa-chevron-left" aria-hidden="true"></i></button>
             <div class="sim-carousel-dots">
-              <button type="button" class="sim-dot active" data-carousel-index="0" aria-label="Video 1" aria-current="true"></button>
-              <button type="button" class="sim-dot" data-carousel-index="1" aria-label="Video 2"></button>
-              <button type="button" class="sim-dot" data-carousel-index="2" aria-label="Video 3"></button>
+              <button type="button" class="sim-dot active" data-carousel-index="0" aria-label="Mixed" aria-current="true"></button>
+              <button type="button" class="sim-dot" data-carousel-index="1" aria-label="Stepping Stones"></button>
+              <button type="button" class="sim-dot" data-carousel-index="2" aria-label="Step"></button>
             </div>
             <button type="button" class="sim-carousel-btn" data-carousel-nav="1" aria-label="Next video"><i class="fas fa-chevron-right" aria-hidden="true"></i></button>
           </div>
@@ -169,7 +222,7 @@
           </button>
         </div>
         <pre id="bibtex-code"><code>@misc{anonymous2026,
-  title={Paper Title},
+  title={Learning Active Gaze for Quadrupedal Locomotion with World Models},
   author={Anonymous Author(s)},
   year={2026}
 }</code></pre>

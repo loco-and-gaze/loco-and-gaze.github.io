@@ -469,7 +469,10 @@ a:focus {
 }
 
 .img-lightbox-overlay img {
-  max-width: 90vw;
+  width: 90vw;
+  height: auto;
+  flex-shrink: 0;
+  cursor: default;
   max-height: 90vh;
   object-fit: contain;
   border-radius: var(--border-radius-lg);
@@ -478,6 +481,38 @@ a:focus {
   padding: 1.5rem 2rem;
   box-sizing: border-box;
 }
+
+@media (max-width: 768px) {
+  .method-figure img { padding: 0.75rem; }
+  .img-lightbox-overlay { padding: 0; }
+  .img-lightbox-overlay img { width: 100vw; padding: 0.5rem; border-radius: 0; }
+}
+
+/* Indoor/Outdoor toggle */
+.media-toggle {
+  display: flex;
+  width: fit-content;
+  margin: 0 auto 1.5rem;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--background-primary);
+  box-shadow: var(--shadow-md);
+}
+.media-toggle-btn {
+  min-width: 7rem;
+  padding: 0.5rem 1.5rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-secondary);
+  font: 600 1rem 'Inter', sans-serif;
+  cursor: pointer;
+  transition: var(--transition);
+}
+.media-toggle-btn:hover { color: var(--text-primary); }
+.media-toggle-btn.is-active { background: var(--primary-color); color: #fff; }
+.media-toggle-btn:focus-visible { outline: 2px solid var(--primary-color); outline-offset: 2px; }
+.toggle-panel[hidden] { display: none; }
 
 /* ===== Abstract ===== */
 .abstract-text {
@@ -669,6 +704,7 @@ a:focus {
 /* .hero is a flex column, so its auto-margin container would shrink to its text width. */
 .section.hero > .container { width: 100%; }
 .section-description {
+  text-wrap: balance;
   margin-top: -1rem;
   margin-bottom: 2rem;
   color: var(--text-secondary);
