@@ -488,6 +488,22 @@ a:focus {
   .img-lightbox-overlay img { width: 100vw; padding: 0.5rem; border-radius: 0; }
 }
 
+/* Figure caption */
+.figure-caption {
+  margin-top: -0.25rem;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  text-align: center;
+  text-wrap: balance;
+}
+.figure-caption .inline-arrow {
+  width: 2.1em;
+  height: 0.7em;
+  vertical-align: -0.05em;
+  color: #000;
+}
+
 /* Indoor/Outdoor toggle */
 .media-toggle {
   display: flex;
